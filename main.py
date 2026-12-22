@@ -130,7 +130,7 @@ def ground(c):
 def storm_cloud(c):
     # rain shaft: only under the cloud, only over the laundry
     c.poly([(470, 250), (880, 250), (920, 700), (430, 700)],
-           (90, 140, 200, 46), outline=None)
+           (90, 140, 200, 26), outline=None)
     # the one guilty cloud, parked dead-centre over the line
     blobs = [(520, 205, 92), (620, 150, 118), (735, 140, 122),
              (840, 195, 95), (680, 215, 110), (575, 235, 80), (790, 238, 82)]
@@ -140,28 +140,29 @@ def storm_cloud(c):
     c.ellipse(452, 196, 908, 318, CLOUD_DARK, outline=None)
     for x, y, r in blobs:
         c.circle(x, y - 14, r - 12, CLOUD, outline=None)
-    for x, y, r in [(620, 128, 62), (745, 118, 58)]:
+    for x, y, r in [(585, 105, 34), (712, 92, 30), (822, 140, 24)]:
         c.circle(x, y, r, CLOUD_LIGHT, outline=None)
     # smug face: half-lidded eyes looking down at the laundry, sly grin.
     # The sky waited all morning for this.
-    for ex in (618, 742):
-        c.ellipse(ex - 34, 196, ex + 34, 240, (255, 255, 255), width=5)
-        c.circle(ex, 228, 13, INK, outline=None)          # pupils down
-        c.circle(ex + 5, 223, 4, (255, 255, 255), outline=None)
-        c.line([(ex - 38, 202), (ex + 38, 196)], width=9)  # heavy lids
-        c.line([(ex - 40, 172), (ex + 34, 184)], width=8)  # raised brow
-    c.arc(622, 222, 742, 300, 25, 128, width=8)            # grin
-    c.line([(742, 262), (758, 248)], width=8)              # grin hook
+    for ex in (612, 748):
+        c.ellipse(ex - 40, 190, ex + 40, 246, (255, 255, 255), width=6)
+        c.circle(ex, 230, 15, INK, outline=None)          # pupils down
+        c.circle(ex + 6, 224, 5, (255, 255, 255), outline=None)
+        c.line([(ex - 44, 200), (ex + 44, 193)], width=10)  # heavy lids
+        c.line([(ex - 44, 166), (ex + 36, 180)], width=9)   # raised brow
+    grin = (226, 236, 252)
+    c.arc(614, 216, 750, 312, 22, 132, fill=grin, width=10)  # sly grin
+    c.line([(748, 266), (768, 248)], fill=grin, width=10)    # grin hook
 
 
-def drop(c, x, y, size, tilt=10):
+def drop(c, x, y, size, tilt=4):
     """One fat teardrop, leaning as it falls."""
     w, h = size * 0.62, size
     shape = []
     for i in range(25):
         t = i / 24 * 2 * math.pi
         # teardrop: round bottom, pointy top
-        rx = math.sin(t) * w * (0.55 + 0.45 * math.cos(t))
+        rx = math.sin(t) * w * (0.72 + 0.28 * math.cos(t))
         ry = -math.cos(t) * h
         shape.append((x + rx + tilt * (-ry / h), y + ry))
     c.poly(shape, RAIN, width=4)
@@ -239,15 +240,15 @@ def laundry(c):
                 (x, y + 20), (x - 6, y + 6), (x - 20, y), (x - 6, y - 6)],
                (255, 225, 90), width=3)
     # wet blotches spreading where the first drops landed
-    for x, y, r in [(cx - 30, top + 96, 34), (cx + 44, top + 150, 26),
-                    (cx - 52, top + 196, 20), (cx + 8, top + 216, 17)]:
-        c.circle(x, y, r, (168, 205, 240, 205), outline=None)
-        c.circle(x + r * 0.5, y + r * 0.4, r * 0.55, (168, 205, 240, 205),
+    for x, y, r in [(cx - 30, top + 100, 24), (cx + 44, top + 154, 19),
+                    (cx - 52, top + 198, 15), (cx + 8, top + 218, 13)]:
+        c.circle(x, y, r, (178, 212, 244, 170), outline=None)
+        c.circle(x + r * 0.5, y + r * 0.4, r * 0.55, (178, 212, 244, 170),
                  outline=None)
     pin(c, cx - 62, top, (240, 90, 90))
     pin(c, cx + 62, top, (240, 90, 90))
-    splash(c, cx - 30, top + 82, 34)
-    splash(c, cx + 46, top + 136, 27)
+    splash(c, cx - 30, top + 86, 27)
+    splash(c, cx + 46, top + 140, 22)
 
     # red dress, next in line for the same fate
     x0, x1 = 762, 878
@@ -275,12 +276,12 @@ def laundry(c):
 
 def rain(c):
     # first fat drops: sparse, huge, unmistakably ONLY over the laundry
-    drops = [(492, 330, 30), (560, 300, 36), (640, 338, 32), (712, 296, 38),
+    drops = [(492, 330, 30), (542, 348, 34), (648, 366, 30), (736, 352, 36),
              (788, 336, 30), (858, 306, 34), (524, 438, 26), (676, 452, 28),
              (822, 446, 25), (604, 262, 24), (752, 258, 26)]
     for x, y, s in drops:
         # motion streak above each drop
-        c.line([(x + 16, y - s - 46), (x + 10, y - s - 8)],
+        c.line([(x + 13, y - s - 30), (x + 9, y - s - 8)],
                fill=RAIN_LIGHT, width=7)
         drop(c, x, y, s)
 
@@ -386,7 +387,8 @@ def cat(c):
             (x, y - 118), (x - 46, y - 134), (x - 96, y - 118)],
            (240, 82, 100), width=6)
     c.line([(x - 30, y - 182), (x - 30, y - 206)], width=7)
-    splash(c, x - 70, y - 150, 18)
+    drop(c, x - 118, y - 96, 15)
+    drop(c, x + 66, y - 92, 13)
     # dry patch of grass under the cat, wet ring around it
     c.ellipse(x - 130, y + 62, x + 140, y + 104, (70, 130, 110, 120),
               outline=None)
